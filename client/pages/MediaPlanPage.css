@@ -1,0 +1,29 @@
+.mp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #C0C3C7;
+  background-color: #FFFFFF;
+  font-size: 14px;
+  color: var(--ld-semantic-color-text, #2E2F32);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mp-pill-btn:hover {
+  background-color: var(--ld-semantic-color-surface-hover, #F2F3F4);
+  border-color: #74767C;
+}
+
+.mp-pill-btn:active {
+  background-color: var(--ld-semantic-color-surface-active, #E3E4E5);
+  border-color: #2E2F32;
+}
+
+.mp-pill-btn:focus-visible {
+  outline: 2px solid var(--ld-semantic-color-focus, #0053E2);
+  outline-offset: 2px;
+}

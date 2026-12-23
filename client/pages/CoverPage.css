@@ -1,0 +1,180 @@
+/* ── Root ── */
+.cover-root {
+  min-height: 100vh;
+  background-color: #001E60;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 clamp(48px, 8vw, 120px);
+  font-family: var(--ld-semantic-font-family-sans, "Everyday Sans UI", Inter, "Helvetica Neue", sans-serif);
+}
+
+/* ── Animated glows ── */
+@keyframes glowDrift {
+  0%   { transform: translate(0, 0) scale(1);    opacity: 0.55; }
+  25%  { transform: translate(8%, -6%) scale(1.1); opacity: 0.7; }
+  50%  { transform: translate(4%, -12%) scale(1.2); opacity: 0.5; }
+  75%  { transform: translate(-4%, -6%) scale(1.05); opacity: 0.65; }
+  100% { transform: translate(0, 0) scale(1);    opacity: 0.55; }
+}
+
+@keyframes glowSecondary {
+  0%   { transform: translate(0, 0) scale(1);    opacity: 0.2; }
+  33%  { transform: translate(-6%, 8%) scale(1.15); opacity: 0.35; }
+  66%  { transform: translate(6%, 4%) scale(0.9);  opacity: 0.25; }
+  100% { transform: translate(0, 0) scale(1);    opacity: 0.2; }
+}
+
+.cover-glow-primary {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(ellipse at center, rgba(153, 62, 244, 0.7) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  animation: glowDrift 12s ease-in-out infinite;
+}
+
+.cover-glow-secondary {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(ellipse at center, rgba(77, 189, 245, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: glowSecondary 16s ease-in-out infinite;
+}
+
+/* ── Content ── */
+.cover-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 88px;
+}
+
+.cover-title {
+  color: #ffffff;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  margin: 48px 0 12px;
+}
+
+.cover-timestamp {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 400;
+  margin: 0 0 64px;
+}
+
+/* ── Nav ── */
+.cover-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.cover-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.cover-nav-btn--gap {
+  margin-bottom: 16px;
+}
+
+/* ── Badge ── */
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  flex-shrink: 0;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: background-color 120ms ease;
+}
+
+.cover-badge[data-menu="true"] {
+  color: #001E60;
+  background-color: #ffffff;
+}
+
+.cover-badge[data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.cover-badge[data-menu="true"][data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Label ── */
+.cover-label {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ── Key overlay (global) ── */
+@keyframes keyOverlayIn {
+  0%   { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cover-key-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: keyOverlayIn 80ms ease forwards;
+}
+
+.cover-key-badge-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  font-size: 72px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: monospace;
+  animation: keyOverlayIn 200ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
